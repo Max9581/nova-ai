@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f5" />
+  <meta name="description" content="NOVA AI — универсальный ИИ-помощник." />
+  <title>NOVA AI</title>
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/tgLnJgj8/nova-logo-transparent.png" />
+  <style>
+    :root{--bg:#f7f7f5;--panel:#fff;--text:#242424;--muted:#858585;--line:#e9e8e5;--soft:#f0efed;--accent:#7651e8;--shadow:0 12px 40px rgba(0,0,0,.06)}
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}button,textarea{font:inherit}button{cursor:pointer}
+    .app{height:100dvh;display:flex;overflow:hidden}.sidebar{width:274px;background:#f0efed;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:19px 14px;flex-shrink:0;transition:transform .25s ease}
+    .brand{height:58px;display:flex;align-items:center;padding:0 8px 13px;gap:10px}.brand img{width:104px;height:48px;object-fit:contain;object-position:left center}.brand-name{font-size:20px;font-weight:720;letter-spacing:-.8px}.brand-name span{font-weight:450;color:#777}
+    .new-chat{display:flex;align-items:center;gap:10px;border:1px solid #deddda;background:#fafaf9;border-radius:11px;padding:12px 13px;color:#30302f;font-size:14px;font-weight:570;margin:13px 0 23px}.new-chat:hover,.side-action:hover{background:#fff}.section-label{font-size:11px;text-transform:uppercase;letter-spacing:1.05px;color:#999;padding:0 10px 9px}.history{overflow:auto;flex:1}.chat-item{display:flex;align-items:center;gap:8px;padding:10px;border-radius:9px;color:#555;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-item:hover,.chat-item.active{background:#e5e3e0;color:#222}.chat-item span{overflow:hidden;text-overflow:ellipsis}.sidebar-bottom{border-top:1px solid #deddda;padding-top:12px}.side-action{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:11px 10px;border-radius:9px;color:#555;text-align:left;font-size:13px}
+    .main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}.topbar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid rgba(0,0,0,.045)}.top-left{display:flex;align-items:center;gap:12px}.model-name{font-size:14px;font-weight:620}.model-tag{font-size:11px;color:#999;background:#eeedeb;padding:4px 7px;border-radius:5px}.icon-btn{width:36px;height:36px;border:0;background:transparent;border-radius:9px;color:#666;display:grid;place-items:center}.icon-btn:hover{background:var(--soft)}.mobile-brand{display:none}
+    .conversation{flex:1;overflow:auto;scroll-behavior:smooth}.welcome{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px 110px}.welcome-logo{width:106px;height:48px;object-fit:contain;margin-bottom:25px}.welcome h1{font-size:30px;font-weight:540;letter-spacing:-1.1px;margin:0 0 10px}.welcome p{color:#8a8986;font-size:14px;margin:0}.messages{max-width:820px;width:100%;margin:0 auto;padding:42px 28px 150px}.message{display:flex;gap:15px;margin:0 0 31px;align-items:flex-start}.avatar{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;background:#eae8e5;color:#555;font-size:12px;font-weight:700}.avatar.ai{background:transparent}.avatar.ai img{width:29px;height:17px;object-fit:contain}.message-body{min-width:0;flex:1;font-size:15px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.message.user .message-body{padding-top:3px}.message-actions{display:flex;gap:5px;margin-top:8px}.message-actions button{border:0;background:transparent;color:#999;padding:5px 7px;border-radius:6px;font-size:12px}.message-actions button:hover{background:var(--soft);color:#555}
+    .composer-wrap{position:absolute;bottom:0;left:0;right:0;padding:24px 24px 20px;background:linear-gradient(transparent,var(--bg) 22%)}.composer{max-width:790px;margin:auto;background:#fff;border:1px solid #e4e2df;border-radius:17px;box-shadow:var(--shadow);padding:8px 10px 8px}.composer:focus-within{border-color:#c9c0eb;box-shadow:0 0 0 3px rgba(118,81,232,.07),var(--shadow)}.composer textarea{flex:1;min-width:0;width:100%;border:0;outline:0;resize:none;min-height:27px;max-height:150px;background:transparent;color:var(--text);font-size:14px;line-height:1.45;padding:5px 7px}.composer-main{display:flex;align-items:flex-end;gap:8px}.attach-btn{width:32px;height:32px;flex:0 0 32px;border:0;border-radius:9px;background:transparent;color:#777;display:grid;place-items:center;font-size:21px}.attach-btn:hover{background:var(--soft)}.send-btn{width:32px;height:32px;flex:0 0 32px;border:0;border-radius:9px;background:#252525;color:white;display:grid;place-items:center;font-size:19px}.file-input{display:none}.attachments{display:flex;flex-wrap:wrap;gap:7px;padding:2px 3px 7px}.file-chip{display:flex;align-items:center;gap:6px;max-width:100%;padding:5px 8px;background:#f0efed;border-radius:8px;color:#555;font-size:11px}.file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}.file-chip button{border:0;background:transparent;color:#777;padding:0 2px;font-size:15px}.composer textarea::placeholder{color:#aaa}.composer-bottom{display:none}.send-btn:disabled{opacity:.35;cursor:not-allowed}.disclaimer{text-align:center;color:#aaa;font-size:10px;margin-top:10px}.typing{display:inline-flex;gap:4px;padding:7px 0}.typing i{width:5px;height:5px;border-radius:50%;background:#999;animation:pulse 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes pulse{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+    .overlay{display:none}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#292929;color:white;padding:10px 14px;border-radius:9px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+    @media(max-width:720px){.sidebar{position:fixed;z-index:5;inset:0 auto 0 0;width:285px;transform:translateX(-105%);box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:4}.topbar{height:56px;padding:0 13px}.model-name{display:block}.model-name{display:block;font-size:13px}.model-tag{display:none}.welcome h1{font-size:26px}.welcome-logo{width:95px}.messages{padding:27px 17px 145px}.message{gap:10px;margin-bottom:25px}.message-body{font-size:14px}.avatar{width:26px;height:26px}.composer-wrap{padding:12px 12px 12px}.composer{border-radius:15px}.composer-hint{font-size:10px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><img src="https://i.postimg.cc/tgLnJgj8/nova-logo-transparent.png" alt="NOVA"></div>
+    <button class="new-chat" id="newChat"><span>＋</span> Новый чат</button>
+    <div class="section-label">Недавние</div>
+    <div class="history" id="history"></div>
+    <div class="sidebar-bottom">
+      <button class="side-action" id="themeBtn"><span>◐</span> Переключить тему</button>
+      <button class="side-action" id="clearBtn"><span>⌫</span> Очистить историю</button>
+      <button class="side-action" id="aboutBtn"><span>ⓘ</span> О NOVA AI</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+        <div class="model-name">NOVA</div><span class="model-tag">AI assistant</span>
+      </div>
+      <button class="icon-btn" id="newTop" title="Новый чат">＋</button>
+    </header>
+    <section class="conversation" id="conversation">
+      <div class="welcome" id="welcome"><img class="welcome-logo" src="https://i.postimg.cc/tgLnJgj8/nova-logo-transparent.png" alt="NOVA AI"><h1>Привет! С чего начнём?</h1><p>Спроси о чём угодно — я постараюсь помочь.</p></div>
+      <div class="messages" id="messages" hidden></div>
+    </section>
+    <div class="composer-wrap">
+      <div class="composer"><div class="attachments" id="attachments"></div><div class="composer-main"><button class="attach-btn" id="attach" type="button" aria-label="Прикрепить файл" title="Добавить фото или файл">＋</button><input class="file-input" id="fileInput" type="file" accept="image/*,.pdf,.txt,.md,.csv,.json" multiple><textarea id="prompt" rows="1" placeholder="Напишите сообщение..." aria-label="Сообщение"></textarea><button class="send-btn" id="send" aria-label="Отправить" disabled>↑</button></div></div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+(() => {
+  const $ = id => document.getElementById(id);
+  const prompt = $('prompt'), messagesEl = $('messages'), welcome = $('welcome');
+  let chats = JSON.parse(localStorage.getItem('nova_chats') || '[]');
+  let activeId = null, busy = false, dark = false;
+  let attachedFiles = [];
+  const MAX_FILE_SIZE = 8 * 1024 * 1024;
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  const save = () => localStorage.setItem('nova_chats', JSON.stringify(chats));
+  const toast = msg => { const el=$('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200); };
+  const escapeHtml = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function active(){ return chats.find(c=>c.id===activeId); }
+  function renderHistory(){ $('history').innerHTML=''; [...chats].reverse().forEach(c=>{const b=document.createElement('div');b.className='chat-item'+(c.id===activeId?' active':'');b.innerHTML='<span>▤</span><span>'+escapeHtml(c.title)+'</span>';b.onclick=()=>loadChat(c.id);$('history').appendChild(b);}); }
+  function render(){ const c=active(); const has=c&&c.messages.length; welcome.hidden=!!has; messagesEl.hidden=!has; messagesEl.innerHTML=''; if(has){c.messages.forEach((m,i)=>addMessage(m.role,m.content,false,i));} renderHistory(); }
+  function addMessage(role,content,scroll=true,index=null){
+    const node=document.createElement('article');node.className='message '+(role==='user'?'user':'assistant');
+    const avatar=role==='user'?'<div class="avatar">Вы</div>':'<div class="avatar ai"><img src="https://i.postimg.cc/tgLnJgj8/nova-logo-transparent.png" alt="N"></div>';
+    node.innerHTML=avatar+'<div class="message-body">'+escapeHtml(content).replace(/\n/g,'<br>')+(role==='assistant'?'<div class="message-actions"><button class="copy">Копировать</button></div>':'')+'</div>';
+    const copy=node.querySelector('.copy');if(copy)copy.onclick=()=>{navigator.clipboard?.writeText(content).then(()=>toast('Скопировано')).catch(()=>toast('Не удалось скопировать'));};
+    messagesEl.appendChild(node);if(scroll)$('conversation').scrollTop=$('conversation').scrollHeight;return node;
+  }
+  function newChat(){activeId=uid();chats.push({id:activeId,title:'Новый чат',messages:[]});save();render();prompt.value='';prompt.focus();closeMenu();}
+  function loadChat(id){activeId=id;render();closeMenu();}
+  function closeMenu(){ $('sidebar').classList.remove('open');$('overlay').classList.remove('show'); }
+  function renderAttachments(){const box=$('attachments');box.innerHTML='';attachedFiles.forEach((f,i)=>{const chip=document.createElement('div');chip.className='file-chip';chip.innerHTML='<span>'+escapeHtml(f.name)+'</span><button type="button" aria-label="Удалить файл">×</button>';chip.querySelector('button').onclick=()=>{attachedFiles.splice(i,1);renderAttachments();resize();};box.appendChild(chip);});}
+  async function readAttachment(file){if(file.size>MAX_FILE_SIZE)throw new Error(file.name+': максимальный размер файла — 8 МБ.');if(file.type.startsWith('image/')){const dataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});return {name:file.name,type:'image',mimeType:file.type,data:dataUrl};}
+    if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){const buf=await file.arrayBuffer();if(!window.pdfjsLib)throw new Error('Не удалось загрузить PDF-парсер.');const pdf=await pdfjsLib.getDocument({data:buf}).promise;let text='';for(let n=1;n<=Math.min(pdf.numPages,30);n++){const page=await pdf.getPage(n);const content=await page.getTextContent();text+=content.items.map(x=>x.str).join(' ')+'\n';}return {name:file.name,type:'text',text:'Содержимое PDF ('+pdf.numPages+' страниц, извлечено до 30 страниц):\n'+text.slice(0,50000)};}
+    if(file.type.startsWith('text/')||/\.(txt|md|csv|json)$/i.test(file.name)){const text=await file.text();return {name:file.name,type:'text',text:text.slice(0,50000)};}throw new Error(file.name+': этот формат пока не поддерживается. Поддерживаются изображения, PDF и текстовые файлы.');}
+  async function send(){const text=prompt.value.trim();if((!text&&!attachedFiles.length)||busy)return;if(!activeId)newChat();const c=active();let files;try{files=await Promise.all(attachedFiles.map(readAttachment));}catch(e){toast(e.message);return;}const userContent=text||'Проанализируй прикреплённые материалы.';c.messages.push({role:'user',content:userContent,attachments:files});if(c.title==='Новый чат')c.title=userContent.slice(0,38)+(userContent.length>38?'…':'');save();prompt.value='';attachedFiles=[];renderAttachments();resize();render();busy=true;$('send').disabled=true;
+    const typing=addMessage('assistant','',true);typing.querySelector('.message-body').innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+    try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:c.messages.slice(-12)})});let data={};try{data=await response.json();}catch{}if(!response.ok)throw new Error(data.error||'Ошибка сервера ('+response.status+')');const answer=data.response||data.reply||data.result||'Модель вернула пустой ответ.';c.messages.push({role:'assistant',content:answer});save();render();}
+    catch(err){typing.querySelector('.message-body').textContent='Не удалось получить ответ: '+err.message+'\nПроверьте подключение модели и настройки сервера.';}
+    finally{busy=false;$('send').disabled=!prompt.value.trim()&&!attachedFiles.length;renderHistory();}
+  }
+  function resize(){prompt.style.height='auto';prompt.style.height=Math.min(prompt.scrollHeight,150)+'px';$('send').disabled=(!prompt.value.trim()&&!attachedFiles.length)||busy;}
+  $('newChat').onclick=newChat;$('newTop').onclick=newChat;$('send').onclick=send;$('attach').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const selected=Array.from(e.target.files||[]);attachedFiles.push(...selected);renderAttachments();resize();e.target.value='';};prompt.addEventListener('input',resize);prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+  $('menuBtn').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.add('show');};$('overlay').onclick=closeMenu;
+  $('clearBtn').onclick=()=>{if(confirm('Удалить все сохранённые диалоги на этом устройстве?')){chats=[];activeId=null;save();render();toast('История очищена');}};
+  $('themeBtn').onclick=()=>{dark=!dark;document.documentElement.style.setProperty('--bg',dark?'#202020':'#f7f7f5');document.documentElement.style.setProperty('--panel',dark?'#292929':'#fff');document.documentElement.style.setProperty('--text',dark?'#eeeeee':'#242424');document.documentElement.style.setProperty('--muted',dark?'#aaa':'#858585');document.documentElement.style.setProperty('--line',dark?'#3b3b3b':'#e9e8e5');document.documentElement.style.setProperty('--soft',dark?'#353535':'#f0efed');document.querySelector('.sidebar').style.background=dark?'#292929':'#f0efed';document.querySelector('.sidebar').style.borderColor=dark?'#3b3b3b':'var(--line)';document.querySelector('.composer').style.background=dark?'#292929':'#fff';document.querySelector('.composer').style.borderColor=dark?'#444':'#e4e2df';document.querySelector('.topbar').style.borderColor=dark?'#383838':'rgba(0,0,0,.045)';document.querySelectorAll('.message-body').forEach(x=>x.style.color=dark?'#eee':'');document.querySelectorAll('.chat-item').forEach(x=>x.style.color=dark?'#ddd':'');document.querySelectorAll('.side-action').forEach(x=>x.style.color=dark?'#ddd':'');document.querySelector('.composer textarea').style.color=dark?'#eee':'';document.querySelector('.composer-wrap').style.background=dark?'linear-gradient(transparent,#202020 22%)':'linear-gradient(transparent,var(--bg) 22%)';};
+  $('aboutBtn').onclick=()=>toast('NOVA AI — универсальный ИИ-помощник. Версия MVP.');
+  if(chats.length){activeId=chats[chats.length-1].id;render();}else render();
+})();
+</script>
+</body>
+</html>
